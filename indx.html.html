@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <!-- 完整 SEO 關鍵字與 Meta 標籤設定 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>史上最強動漫-咒術迴戰角色介紹 | Jujutsu Kaisen Character Hub</title>
+  <meta name="description" content="史上最強動漫「咒術迴戰」完整角色圖鑑與術式資料庫。包含五條悟、虎杖悠仁、乙骨憂太、兩面宿儺等角色詳細領域展開、咒力與戰鬥力解析。">
+  <meta name="keywords" content="咒術迴戰, 五條悟, 虎杖悠仁, 領域展開, 術式, 特級術師, Jujutsu Kaisen, 動漫角色介紹">
+  <meta name="author" content="方榆涵">
+
+  <!-- Open Graph / 社群分享 SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="史上最強動漫-咒術迴戰角色介紹">
+  <meta property="og:description" content="探索咒術迴戰最強術師與詛咒師資料庫，完整的領域展開與術式圖鑑！">
+  <meta property="og:image" content="images/og-jujutsu.jpg">
+  <meta property="og:site_name" content="咒術迴戰角色圖鑑">
+
+  <!-- JSON-LD 結構化資料 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "史上最強動漫-咒術迴戰角色介紹",
+    "description": "青春天藍夏日風格的咒術迴戰角色資料庫與圖鑑網站"
+  }
+  </script>
+
+  <!-- FontAwesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-sky: #a6d3eb;
+      --bg-sky-light: #c6e4f8;
+      --bg-sky-gradient: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+      --blue-primary: #45a1cf;
+      --blue-dark: #0369a1;
+      --blue-deep: #3a7e92;
+      --blue-accent: #38bdf8;
+      --text-main: #235a74;
+      --text-muted: #6a819e;
+      --sidebar-width: 270px;
+      --header-height: 66px;
+    }
+
+    /* css/reset.css */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-sky-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .summer-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid #7dd3fc;
+      box-shadow: 0 8px 24px -4px rgba(14, 165, 233, 0.15);
+    }
+    .summer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -4px rgba(2, 132, 199, 0.25);
+      border-color: #38bdf8;
+    }
+
+    /* css/layout.css - Navbar, Sidebar, Grid System */
+    .app-header {
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #7dd3fc;
+    }
+    
+    .layout-wrapper {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      min-height: calc(100vh - var(--header-height));
+    }
+
+    @media (max-width: 1024px) {
+      .layout-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .mobile-sidebar-hidden {
+        display: none;
+      }
+    }
+
+    /* css/components.css - 卡片、按鈕、分頁 */
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .badge-blue {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    
+    .badge-sky {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+
+    /* 自訂滾動條 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0f2fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38bdf8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0284c7;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- ==========================================
+       1. 頂部導覽列 (Top Navbar)
+       ========================================== -->
+  <header class="app-header fixed top-0 left-0 right-0 z-50 px-4 md:px-8 flex items-center justify-between text-slate-800 shadow-sm">
+    <div class="flex items-center gap-4">
+      <!-- 手機版 Menu Toggle Button -->
+      <button id="mobileMenuBtn" class="lg:hidden text-2xl text-sky-600 focus:outline-none hover:text-sky-800 transition">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-400 to-blue-600 flex items-center justify-center text-white text-xl font-black shadow">
+          咒
+        </div>
+        <div>
+          <span class="text-xl font-black tracking-wide text-sky-900">
+            咒術迴戰
+          </span>
+          <span class="hidden sm:block text-[11px] text-sky-600 font-bold tracking-widest -mt-1">JUJUTSU KAISEN ARCHIVE</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- 搜尋框 (Search Bar) -->
+    <div class="relative max-w-xs md:max-w-md w-full mx-3">
+      <input type="text" id="searchInput" placeholder="搜尋角色名、術式或領域..." 
+        class="w-full bg-sky-50 text-sky-950 placeholder-sky-400 text-sm rounded-full py-2 pl-10 pr-4 border border-sky-300 focus:outline-none focus:border-sky-500 focus:bg-white transition">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-sky-500 text-sm"></i>
+    </div>
+
+    <!-- 右側功能連結 -->
+    <div class="flex items-center gap-4">
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold">
+        <a href="#hero" class="text-sky-800 hover:text-sky-600 transition">首頁</a>
+        <a href="#showcase" class="text-slate-600 hover:text-sky-600 transition">角色圖鑑</a>
+        <a href="javascript:void(0)" onclick="openFileStructureModal()" class="text-sky-700 bg-sky-100 hover:bg-sky-200 px-3.5 py-1.5 rounded-full border border-sky-300 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-folder-tree"></i> 專案部署架構
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       頁面主要 Layout (Sidebar + Main Content)
+       ========================================== -->
+  <div class="layout-wrapper pt-[66px]">
+
+    <!-- ==========================================
+         2. 側邊欄 (Sidebar Filter Category)
+         ========================================== -->
+    <aside id="sidebar" class="mobile-sidebar-hidden lg:block bg-white/80 backdrop-blur-md border-r border-sky-200 text-slate-800 p-6 sticky top-[66px] h-[calc(100vh-66px)] overflow-y-auto z-40 transition-all">
+      
+      <div class="mb-6 pb-4 border-b border-sky-200 flex items-center justify-between">
+        <h3 class="text-sky-900 font-bold text-base flex items-center gap-2">
+          <i class="fa-solid fa-filter text-sky-600"></i> 陣營與分類過濾
+        </h3>
+        <button id="resetFilters" class="text-xs text-sky-600 hover:text-sky-800 font-semibold underline cursor-pointer">重置條件</button>
+      </div>
+
+      <!-- 勢力/身份分類列表 -->
+      <div class="space-y-2 mb-8">
+        <p class="text-[11px] font-bold text-sky-600 uppercase tracking-wider mb-2">角色身份種類</p>
+        
+        <button class="filter-btn active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left" data-category="all">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-border-all text-sky-600"></i> 全部角色</span>
+          <span id="cnt-all" class="bg-sky-100 text-sky-800 text-xs px-2.5 py-0.5 rounded-full font-mono">0</span>
+        </button>
+
+        <button class="filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition text-left" data-category="高專學生">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-graduation-cap text-sky-500"></i> 高專學生</span>
+          <span id="cnt-student" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-mono">0</span>
+        </button>
+
+        <button class="filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition text-left" data-category="特級/一級術師">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-award text-blue-600"></i> 特級 / 一級術師</span>
+          <span id="cnt-special" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-mono">0</span>
+        </button>
+
+        <button class="filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition text-left" data-category="詛咒師/詛咒之王">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-mask text-slate-700"></i> 詛咒師 / 詛咒之王</span>
+          <span id="cnt-curser" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-mono">0</span>
+        </button>
+
+        <button class="filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition text-left" data-category="受胎九相圖">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-droplet text-sky-600"></i> 咒胎九相圖</span>
+          <span id="cnt-spirit" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-mono">0</span>
+        </button>
+
+        <button class="filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition text-left" data-category="天與咒縛/殺手">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-skull-crossbones text-sky-800"></i> 天與咒縛 / 殺手</span>
+          <span id="cnt-heavenly" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-mono">0</span>
+        </button>
+      </div>
+
+      <!-- 開發者結構提示 -->
+      <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-4 text-xs text-sky-900">
+        <h4 class="text-sky-900 font-bold mb-1.5 flex items-center gap-1.5">
+          <i class="fa-solid fa-folder-open text-sky-600"></i> CSS / 圖片目錄設計
+        </h4>
+        <p class="mb-2 leading-relaxed text-slate-600">專案支援 CSS 模組拆分與獨立 images 圖片資料匣：</p>
+        <ul class="space-y-1 font-mono text-[11px] text-sky-700">
+          <li>• css/variables.css</li>
+          <li>• css/reset.css</li>
+          <li>• css/layout.css</li>
+          <li>• css/components.css</li>
+          <li>• images/ (卡片圖庫)</li>
+        </ul>
+        <button onclick="openFileStructureModal()" class="w-full mt-3 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 rounded-xl transition text-center text-xs shadow-sm">
+          點擊檢視專案 Markdown (.md)
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         3. 主內容區域 (Main Content Area)
+         ========================================== -->
+    <main class="p-4 md:p-8 flex-1">
+
+      <!-- Hero Banner (清涼藍天夏日風格) -->
+      <section id="hero" class="relative rounded-3xl overflow-hidden mb-8 bg-gradient-to-r from-sky-400 via-sky-500 to-blue-600 text-white p-6 md:p-10 shadow-lg border border-sky-200">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold mb-4 border border-white/30">
+            <i class="fa-solid fa-sun"></i> 清爽夏天風 · 動漫角色圖鑑
+          </div>
+          <h1 class="text-3xl md:text-5xl font-black tracking-tight mb-3 text-white">
+            史上最強動漫-咒術迴戰角色介紹
+          </h1>
+          <p class="text-sky-100 text-sm md:text-base leading-relaxed mb-6 font-medium">
+            體驗青春夏日氛圍！探索五條悟、虎杖悠仁、七海建人、脹相與宿儺等靈魂角色的術式特色、領域展開與戰鬥數值圖表。
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#showcase" class="bg-white hover:bg-sky-50 text-sky-800 font-bold px-6 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-address-card"></i> 瀏覽角色陣容
+            </a>
+            <button onclick="openFileStructureModal()" class="bg-sky-900/40 hover:bg-sky-900/60 text-white font-bold px-5 py-2.5 rounded-xl border border-white/40 transition flex items-center gap-2">
+              <i class="fa-solid fa-code"></i> GitHub & Vercel 說明
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 角色展示區標頭與排序控制 -->
+      <section id="showcase" class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/80 backdrop-blur-md p-4 rounded-2xl border border-sky-200 shadow-sm">
+        <div>
+          <h2 class="text-2xl font-black text-sky-950 flex items-center gap-2">
+            <i class="fa-solid fa-users text-sky-600"></i> 角色資料庫圖鑑
+          </h2>
+          <p class="text-xs text-slate-500 font-medium mt-0.5">點擊卡片可彈出詳細檔案、術式解析與戰鬥進度條</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="text-xs font-bold text-sky-900">排序方式：</label>
+          <select id="sortSelect" class="bg-white border border-sky-300 rounded-xl text-xs font-bold text-slate-700 px-3.5 py-2 focus:outline-none focus:border-sky-500">
+            <option value="default">預設排序</option>
+            <option value="power-desc">戰鬥力 (高至低)</option>
+            <option value="name-asc">角色姓名 (A-Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- 4. 角色卡片 Grid System (Dynamic Container) -->
+      <section id="characterGrid" class="character-grid mb-8">
+        <!-- 角色卡片將由 JavaScript 動態渲染 -->
+      </section>
+
+      <!-- 無結果提示 -->
+      <div id="noResults" class="hidden text-center py-16 bg-white/70 rounded-2xl border border-sky-200">
+        <i class="fa-solid fa-ghost text-5xl text-sky-300 mb-4"></i>
+        <h3 class="text-lg font-bold text-sky-950">搜尋不到相關角色</h3>
+        <p class="text-xs text-slate-500 mt-1">請重新嘗試別的關鍵字，或重置側邊欄過濾選項。</p>
+      </div>
+
+      <!-- ==========================================
+           5. 分頁控制器 (Pagination Component)
+           ========================================== -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/80 backdrop-blur-md p-4 rounded-2xl border border-sky-200 shadow-sm">
+        <div class="text-xs font-bold text-sky-900">
+          顯示第 <span id="pageStart" class="text-sky-600">1</span> 至 <span id="pageEnd" class="text-sky-600">6</span> 項，共 <span id="totalItems" class="text-sky-600">8</span> 位角色
+        </div>
+        
+        <div class="flex items-center gap-2">
+          <button id="prevPageBtn" class="px-3.5 py-1.5 rounded-xl border border-sky-300 bg-white text-slate-700 text-xs font-bold hover:bg-sky-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            <i class="fa-solid fa-chevron-left"></i> 上一頁
+          </button>
+          
+          <div id="paginationNumbers" class="flex gap-1.5">
+            <!-- 動態生成頁碼頁數 -->
+          </div>
+
+          <button id="nextPageBtn" class="px-3.5 py-1.5 rounded-xl border border-sky-300 bg-white text-slate-700 text-xs font-bold hover:bg-sky-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            下一頁 <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ==========================================
+       6. 角色詳細資訊 Modal 彈窗 (清新乾淨版)
+       ========================================== -->
+  <div id="characterModal" class="fixed inset-0 bg-sky-950/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-sky-300 text-slate-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button id="closeModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sky-100 text-sky-700 hover:text-white hover:bg-sky-600 transition flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="p-6 md:p-8" id="modalContent">
+        <!-- 內容由 JS 填入 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       7. 專案開發者/檔案結構 Modal (GitHub & Vercel 部署說明)
+       ========================================== -->
+  <div id="fileStructureModal" class="fixed inset-0 bg-sky-950/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-sky-300 text-slate-800 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeFileStructureModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sky-100 text-sky-700 hover:text-white hover:bg-sky-600 transition flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="p-6 md:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-xl font-bold shadow">
+            <i class="fa-solid fa-folder-tree"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-black text-sky-950">CSS 切割與專案目錄結構</h3>
+            <p class="text-xs text-sky-700 font-medium">適用於 GitHub, InfinityFree 與 Vercel 的架構</p>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-xs md:text-sm">
+          <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+            <h4 class="font-bold text-sky-900 mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-file-code text-sky-600"></i> 目錄架構預覽 (Directory Structure)
+            </h4>
+            <pre class="font-mono text-sky-900 text-xs leading-relaxed bg-white p-3 rounded-xl border border-sky-200">
+jujutsu-kaisen-app/
+├── index.html               # 核心 HTML 結構與 SEO 標籤
+├── css/                     # 切割後的 CSS 檔案匣
+│   ├── variables.css        # 天藍色系變數與主題調色
+│   ├── reset.css            # CSS 重置設定
+│   ├── layout.css           # Grid 系統、Sidebar & RWD
+│   └── components.css       # 卡片、彈窗、分頁按鈕
+├── images/                  # 角色圖片資料匣 (images/)
+│   ├── gojo.jpg             # 五條悟
+│   ├── nanami.jpg           # 七海建人
+│   ├── choso.jpg            # 脹相
+│   └── sukuna.jpg           # 兩面宿儺
+├── prompt-guide.md          # AI Prompt 指令說明文件 (.md)
+└── README.md                # GitHub 說明檔</pre>
+          </div>
+
+          <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+            <h4 class="font-bold text-sky-900 mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up text-sky-600"></i> 部署流程簡述
+            </h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-700">
+              <li><strong class="text-sky-950">InfinityFree 平台：</strong> 將本專案解壓縮後檔案（包含 <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 text-sky-800">css/</code>, <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 text-sky-800">images/</code>, <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 text-sky-800">index.html</code>）完全覆蓋至 <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 text-sky-800">htdocs/</code>。</li>
+              <li><strong class="text-sky-950">Vercel & GitHub：</strong> 推送專案至 GitHub 後即可連結 Vercel 自動完成一鍵 CI/CD 部署。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button onclick="closeFileStructureModal()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2.5 rounded-xl transition text-xs shadow">
+            了解並關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       8. 頁尾 Footer
+       ========================================== -->
+  <footer class="bg-white/80 backdrop-blur-md text-slate-600 text-xs py-6 px-4 border-t border-sky-200 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+      <div>
+        <p class="font-bold text-sky-950 text-sm">史上最強動漫 - 咒術迴戰角色介紹 Hub</p>
+        <p class="text-slate-500 mt-0.5">天藍清爽夏日風格 · 具備 RWD、SEO 與彈性 Grid / Pagination 模組</p>
+      </div>
+      <div class="flex items-center gap-4 font-semibold text-sky-700">
+        <a href="javascript:void(0)" onclick="openFileStructureModal()" class="hover:underline">專案說明 (.md)</a>
+        <span>|</span>
+        <span class="text-slate-400">© 2026 Jujutsu Kaisen Summer Portal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JavaScript 邏輯控制中心
+       ========================================== -->
+  <script>
+    // 角色資料庫 (包含夏油傑、伏黑甚爾、七海建人、脹相；不含真人)
+    const characters = [
+      {
+        id: 1,
+        name: "五條悟",
+        romaji: "Gojo Satoru",
+        category: "特級/一級術師",
+        grade: "特級咒術師",
+        affiliation: "東京都立咒術高等專門學校導師",
+        technique: "無下限咒術 (蒼、赫、茈)",
+        domain: "無量空處",
+        image: "https://nxsnjqfqtwiaoedulnpr.supabase.co/storage/v1/object/public/image/articles/33-1_13e74e51-97ec-48c6-9f1d-9b9c2a6b1ed2_f00d3cf41f4d.jpg",
+        description: "現代最強咒術師。擁有「六眼」與「無下限咒術」，能精準控制空間與引力。雖然態度輕浮隨意，但極度保護學生。大丈夫、僕最強だから",
+        stats: { attack: 100, defense: 99, speed: 100, domainPower: 100 }
+      },
+      {
+        id: 2,
+        name: "夏油傑",
+        romaji: "Geto Suguru",
+        category: "詛咒師/詛咒之王",
+        grade: "特級詛咒師",
+        affiliation: "前東京高專學生 / 詛咒師集團首領",
+        technique: "咒靈操術、極之番「漩渦」",
+        domain: "無 (具備多數咒靈領域)",
+        image: "https://truth.bahamut.com.tw/s01/202312/45d2948b6d56d00e1170e8cd68686450.JPG",
+        description: "曾與五條悟並稱為『最強二人』的特級術師。能夠將降服的咒靈球體化並吞噬加以操縱。後因對非術師產生絕望而轉變為詛咒師。",
+        stats: { attack: 96, defense: 93, speed: 91, domainPower: 95 }
+      },
+      {
+        id: 3,
+        name: "伏黑甚爾",
+        romaji: "Fushiguro Toji",
+        category: "天與咒縛/殺手",
+        grade: "天與咒縛 (無咒力)",
+        affiliation: "前禪院家 / 術師殺手",
+        technique: "無 (完全天與咒縛、零咒力與極致肉體)",
+        domain: "無",
+        image: "https://media.gq.com.tw/photos/652e39abd08c7c6b3c5715cb/1:1/w_800,h_800,c_limit/16975171359_1200.jpg",
+        description: "伏黑惠的父親，被稱為『術師殺手』。因天與咒縛而完全沒有咒力，但擁有超乎人類想像的五感與強悍肉體能力，曾重創五條悟與夏油傑。",
+        stats: { attack: 99, defense: 94, speed: 100, domainPower: 0 }
+      },
+      {
+        id: 4,
+        name: "七海建人",
+        romaji: "Nanami Kento",
+        category: "特級/一級術師",
+        grade: "一級咒術師",
+        affiliation: "前金融上班族 / 東京高專畢業生",
+        technique: "十劃咒法 (7:3 比例切分弱點)",
+        domain: "無",
+        image: "https://times-abema.ismcdn.jp/mwimgs/0/7/1200w/img_07d22ec728d25972afbf4b0047f06a7971202.jpg",
+        description: "成熟可靠的一級術師，常稱『咒術師就是個狗屎，上班也是個狗屎』。術式能在目標長度上強制製造 7:3 的弱點並發揮暴擊效果。",
+        stats: { attack: 88, defense: 86, speed: 84, domainPower: 70 }
+      },
+      {
+        id: 5,
+        name: "脹相",
+        romaji: "Choso",
+        category: "受胎九相圖",
+        grade: "特級咒胎九相圖長男",
+        affiliation: "虎杖悠仁的哥哥",
+        technique: "赤血操術 (穿血、超新星)",
+        domain: "無",
+        image: "https://times-abema.ismcdn.jp/mwimgs/8/e/375w/img_8e939bd6602f54f1fbe5c458fcd825b365512.jpg",
+        description: "咒胎九相圖的長男，極度重視與保護自己的弟弟們。精通「赤血操術」，擁有無限製造血液的特殊體質，發射高壓血線「穿血」。",
+        stats: { attack: 91, defense: 87, speed: 89, domainPower: 82 }
+      },
+      {
+        id: 6,
+        name: "虎杖悠仁",
+        romaji: "Itadori Yuji",
+        category: "高專學生",
+        grade: "一級術師評定中",
+        affiliation: "東京高專一年級",
+        technique: "徑庭拳、黑閃、赤血操術",
+        domain: "體內心象領域",
+        image: "https://truth.bahamut.com.tw/s01/202402/forum/48102/1c433eb6eb51f59017ca6b0e77d37456.JPG",
+        description: "具備極高肉體天賦的少年，吞下宿儺手指後成為容器。擁有爆發性的打擊力與多次引發「黑閃」的驚人專注力。",
+        stats: { attack: 92, defense: 89, speed: 94, domainPower: 80 }
+      },
+      {
+        id: 7,
+        name: "伏黑惠",
+        romaji: "Fushiguro Megumi",
+        category: "高專學生",
+        grade: "二級咒術師",
+        affiliation: "東京高專一年級",
+        technique: "十種影法術 (玉犬、鵺、八握劍異戒神將魔虛羅)",
+        domain: "嵌合暗翳庭",
+        image: "https://nxsnjqfqtwiaoedulnpr.supabase.co/storage/v1/object/public/image/articles/23-6_841b0373975c.jpg",
+        description: "禪院家血脈的「十種影法術」繼承者。以陰影為媒介召喚多樣化的式神協同作戰，思考冷靜且具備深沉潛能。",
+        stats: { attack: 87, defense: 85, speed: 86, domainPower: 88 }
+      },
+      {
+        id: 8,
+        name: "釘崎野薔薇",
+        romaji: "Kugisaki Nobara",
+        category: "高專學生",
+        grade: "三級咒術師",
+        affiliation: "東京高專一年級",
+        technique: "芻靈咒法 (簪、共鳴)",
+        domain: "無",
+        image: "https://assets.st-note.com/production/uploads/images/71589451/rectangle_large_type_2_ac9191e0bd4f3902bb23edd301e5a084.jpeg",
+        description: "性格爽朗堅毅的少女。使用金槌、五寸釘與稻草人對目標發動「共鳴」，能夠直接傷害對手的靈魂。",
+        stats: { attack: 81, defense: 76, speed: 78, domainPower: 60 }
+      },
+      {
+        id: 9,
+        name: "乙骨憂太",
+        romaji: "Okkotsu Yuta",
+        category: "特級/一級術師",
+        grade: "特級咒術師",
+        affiliation: "東京高專二年級",
+        technique: "無條件術式模仿、特級過咒怨靈里香",
+        domain: "真愛相愛",
+        image: "https://times-abema.ismcdn.jp/mwimgs/5/5/1200w/img_55b4011e6f90d6aa99588d6bab9ed4f51015808.jpg",
+        description: "被譽為五條悟之後現代第二的特級術師。擁有近乎無上限的咒力量與陪伴在側的「里香」，能複製多樣化術式。經典名言:我們可是純愛啊。",
+        stats: { attack: 98, defense: 95, speed: 92, domainPower: 97 }
+      },
+      {
+        id: 10,
+        name: "兩面宿儺",
+        romaji: "Ryomen Sukuna",
+        category: "詛咒師/詛咒之王",
+        grade: "特級 (詛咒之王)",
+        affiliation: "平安時代最強詛咒",
+        technique: "斬擊 (解、捌)、神爐",
+        domain: "伏魔御神子",
+        image: "https://media.gq.com.tw/photos/60e89c0c3e90b1cefb32223b/4:3/w_1572,h_1179,c_limit/be410dd0-2cd6-11eb-82a8-9b0fc9afae7a.jpeg",
+        description: "千年前咒術全盛時代的詛咒之王。領域「伏魔御神子」具備無邊界的特質，能對範圍內事物進行連續高強度斬擊。",
+        stats: { attack: 100, defense: 98, speed: 99, domainPower: 100 }
+      }
+    ];
+
+    // 全域 App 狀態管理
+    let state = {
+      searchQuery: '',
+      selectedCategory: 'all',
+      sortBy: 'default',
+      currentPage: 1,
+      itemsPerPage: 6
+    };
+
+    // DOM 元素引用
+    const characterGrid = document.getElementById('characterGrid');
+    const noResults = document.getElementById('noResults');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const resetFiltersBtn = document.getElementById('resetFilters');
+    
+    const pageStartEl = document.getElementById('pageStart');
+    const pageEndEl = document.getElementById('pageEnd');
+    const totalItemsEl = document.getElementById('totalItems');
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const paginationNumbers = document.getElementById('paginationNumbers');
+
+    // 初始化 App
+    function initApp() {
+      updateCategoryCounts();
+      bindEvents();
+      render();
+    }
+
+    // 更新側邊欄計數器
+    function updateCategoryCounts() {
+      document.getElementById('cnt-all').textContent = characters.length;
+      document.getElementById('cnt-student').textContent = characters.filter(c => c.category === '高專學生').length;
+      document.getElementById('cnt-special').textContent = characters.filter(c => c.category === '特級/一級術師').length;
+      document.getElementById('cnt-curser').textContent = characters.filter(c => c.category === '詛咒師/詛咒之王').length;
+      document.getElementById('cnt-spirit').textContent = characters.filter(c => c.category === '受胎九相圖').length;
+      const heavenlyCnt = document.getElementById('cnt-heavenly');
+      if (heavenlyCnt) heavenlyCnt.textContent = characters.filter(c => c.category === '天與咒縛/殺手').length;
+    }
+
+    // 事件綁定
+    function bindEvents() {
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.toLowerCase().trim();
+        state.currentPage = 1;
+        render();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        render();
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.classList.remove('active', 'bg-sky-500', 'text-white');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.add('active', 'bg-sky-500', 'text-white');
+          btn.classList.remove('text-slate-600');
+
+          state.selectedCategory = btn.dataset.category;
+          state.currentPage = 1;
+          render();
+        });
+      });
+
+      resetFiltersBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        state.selectedCategory = 'all';
+        state.sortBy = 'default';
+        state.currentPage = 1;
+        searchInput.value = '';
+        sortSelect.value = 'default';
+        
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-sky-500', 'text-white');
+          b.classList.add('text-slate-600');
+        });
+        filterBtns[0].classList.add('active', 'bg-sky-500', 'text-white');
+
+        render();
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('mobile-sidebar-hidden');
+      });
+
+      prevPageBtn.addEventListener('click', () => {
+        if (state.currentPage > 1) {
+          state.currentPage--;
+          render();
+        }
+      });
+
+      nextPageBtn.addEventListener('click', () => {
+        const totalPages = Math.ceil(getFilteredData().length / state.itemsPerPage);
+        if (state.currentPage < totalPages) {
+          state.currentPage++;
+          render();
+        }
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('characterModal').addEventListener('click', (e) => {
+        if (e.target.id === 'characterModal') closeModal();
+      });
+    }
+
+    // 取得資料過濾
+    function getFilteredData() {
+      let filtered = characters.filter(item => {
+        const matchCategory = state.selectedCategory === 'all' || item.category === state.selectedCategory;
+        const matchSearch = item.name.toLowerCase().includes(state.searchQuery) ||
+                            item.romaji.toLowerCase().includes(state.searchQuery) ||
+                            item.technique.toLowerCase().includes(state.searchQuery) ||
+                            item.domain.toLowerCase().includes(state.searchQuery);
+        return matchCategory && matchSearch;
+      });
+
+      if (state.sortBy === 'power-desc') {
+        filtered.sort((a, b) => b.stats.attack - a.stats.attack);
+      } else if (state.sortBy === 'name-asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+      }
+
+      return filtered;
+    }
+
+    // 渲染 UI
+    function render() {
+      const data = getFilteredData();
+      const totalItems = data.length;
+      const totalPages = Math.ceil(totalItems / state.itemsPerPage) || 1;
+
+      if (state.currentPage > totalPages) state.currentPage = totalPages;
+
+      const startIdx = (state.currentPage - 1) * state.itemsPerPage;
+      const endIdx = Math.min(startIdx + state.itemsPerPage, totalItems);
+      const currentItems = data.slice(startIdx, endIdx);
+
+      // 渲染卡片
+      characterGrid.innerHTML = '';
+      if (currentItems.length === 0) {
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+        currentItems.forEach(char => {
+          const cardHtml = `
+            <article class="summer-card rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="relative h-52 overflow-hidden bg-sky-900">
+                  <img src="${char.image}" alt="${char.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                  <div class="absolute inset-0 bg-gradient-to-t from-sky-950/70 via-transparent to-transparent"></div>
+                  
+                  <span class="absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-full badge-blue shadow-sm">
+                    ${char.category}
+                  </span>
+
+                  <span class="absolute bottom-3 left-3 text-white">
+                    <h3 class="text-xl font-black">${char.name}</h3>
+                    <p class="text-[11px] text-sky-200 font-mono font-semibold">${char.romaji}</p>
+                  </span>
+                </div>
+
+                <div class="p-5 space-y-3">
+                  <div>
+                    <span class="text-[11px] font-bold text-sky-700 uppercase tracking-wider block">術式</span>
+                    <p class="text-xs font-bold text-slate-800 line-clamp-1">${char.technique}</p>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-bold text-sky-700 uppercase tracking-wider block">領域展開</span>
+                    <p class="text-xs font-bold text-slate-800">${char.domain}</p>
+                  </div>
+                  <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed pt-2 border-t border-sky-100">
+                    ${char.description}
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-5 pt-0">
+                <button onclick="openModal(${char.id})" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                  <i class="fa-solid fa-file-user"></i> 檢視完整數式與檔案
+                </button>
+              </div>
+            </article>
+          `;
+          characterGrid.insertAdjacentHTML('beforeend', cardHtml);
+        });
+      }
+
+      // 更新分頁資訊
+      pageStartEl.textContent = totalItems === 0 ? 0 : startIdx + 1;
+      pageEndEl.textContent = endIdx;
+      totalItemsEl.textContent = totalItems;
+
+      prevPageBtn.disabled = state.currentPage === 1;
+      nextPageBtn.disabled = state.currentPage === totalPages || totalPages === 0;
+
+      paginationNumbers.innerHTML = '';
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.className = `w-8 h-8 rounded-xl text-xs font-bold transition ${
+          i === state.currentPage 
+            ? 'bg-sky-600 text-white shadow' 
+            : 'bg-white border border-sky-300 text-slate-700 hover:bg-sky-50'
+        }`;
+        btn.textContent = i;
+        btn.addEventListener('click', () => {
+          state.currentPage = i;
+          render();
+        });
+        paginationNumbers.appendChild(btn);
+      }
+    }
+
+    // Modal 打開邏輯
+    function openModal(id) {
+      const char = characters.find(c => c.id === id);
+      if (!char) return;
+
+      const modalContent = document.getElementById('modalContent');
+      modalContent.innerHTML = `
+        <div class="grid md:grid-cols-2 gap-6 items-center">
+          <div class="relative rounded-2xl overflow-hidden border border-sky-300 shadow">
+            <img src="${char.image}" alt="${char.name}" class="w-full h-72 md:h-80 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-sky-950/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-white">
+              <span class="text-xs bg-sky-600 px-2.5 py-1 rounded-full font-bold mb-1.5 inline-block">${char.grade}</span>
+              <h2 class="text-2xl font-black">${char.name}</h2>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <span class="text-xs text-sky-700 font-bold uppercase tracking-wider block">所屬單位 / 身份</span>
+              <p class="text-sm font-bold text-slate-800">${char.affiliation}</p>
+            </div>
+            <div>
+              <span class="text-xs text-sky-700 font-bold uppercase tracking-wider block">生來術式</span>
+              <p class="text-sm font-bold text-sky-900">${char.technique}</p>
+            </div>
+            <div>
+              <span class="text-xs text-sky-700 font-bold uppercase tracking-wider block">領域展開</span>
+              <p class="text-sm font-bold text-sky-900">${char.domain}</p>
+            </div>
+            <div>
+              <span class="text-xs text-sky-700 font-bold uppercase tracking-wider block">詳細介紹</span>
+              <p class="text-xs text-slate-600 leading-relaxed font-medium">${char.description}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 戰鬥與能力圖表 -->
+        <div class="mt-6 pt-6 border-t border-sky-100">
+          <h4 class="text-xs font-bold text-sky-900 uppercase tracking-wider mb-3">戰鬥綜合指標數值</h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-600">攻擊力 / 破壞力</span>
+                <span class="text-sky-700">${char.stats.attack}%</span>
+              </div>
+              <div class="h-2 bg-sky-100 rounded-full overflow-hidden">
+                <div class="h-full bg-sky-600 rounded-full" style="width: ${char.stats.attack}%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-600">防禦力 / 耐久度</span>
+                <span class="text-sky-700">${char.stats.defense}%</span>
+              </div>
+              <div class="h-2 bg-sky-100 rounded-full overflow-hidden">
+                <div class="h-full bg-sky-600 rounded-full" style="width: ${char.stats.defense}%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-600">機動力 / 敏捷度</span>
+                <span class="text-sky-700">${char.stats.speed}%</span>
+              </div>
+              <div class="h-2 bg-sky-100 rounded-full overflow-hidden">
+                <div class="h-full bg-sky-600 rounded-full" style="width: ${char.stats.speed}%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-600">領域與結界強度</span>
+                <span class="text-sky-700">${char.stats.domainPower}%</span>
+              </div>
+              <div class="h-2 bg-sky-100 rounded-full overflow-hidden">
+                <div class="h-full bg-sky-600 rounded-full" style="width: ${char.stats.domainPower}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('characterModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('characterModal').classList.add('hidden');
+    }
+
+    function openFileStructureModal() {
+      document.getElementById('fileStructureModal').classList.remove('hidden');
+    }
+
+    function closeFileStructureModal() {
+      document.getElementById('fileStructureModal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
